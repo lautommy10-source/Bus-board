@@ -8,7 +8,7 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; }
   body {
-    background:#fff6e0;color:#4a2c00;
+    background:linear-gradient(180deg,#ffe9a8 0,#fff6e0 22vh,#fff6e0 100%);color:#4a2c00;
     font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
     padding: 1.8vh 2vw; overflow: hidden;
     display: flex; flex-direction: column;
@@ -44,6 +44,7 @@
   .eta .none { font-size: 2.8vh; color:#b07d3c; font-weight: 700; white-space: nowrap; }
   footer { margin-top: 1vh; font-size: 1.9vh; color:#b07d3c; display: flex; justify-content: space-between; }
 @media (orientation:portrait){#board{grid-template-columns:1fr}body{overflow:auto}.route{min-width:18vw}}
+body::before{content:"🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾";position:fixed;top:0;left:0;right:0;text-align:center;font-size:2.2vh;letter-spacing:2vw;opacity:.55;pointer-events:none;z-index:0}header,#board,footer{position:relative;z-index:1}
 </style>
 </head>
 <body>
@@ -60,15 +61,12 @@
 const CONFIG = [
   { company: "CTB", route: "E11A", stop: "003944", stopName: "裕豐苑，匯東街", dest: "天后站" },
   { company: "CTB", route: "E11B", stop: "003944", stopName: "裕豐苑，匯東街", dest: "天后站" },
-  { company: "CTB", route: "E11",  stop: "001856", stopName: "東涌消防局，順東路", dest: "天后站" },
   { company: "CTB", route: "E21A", stop: "003944", stopName: "裕豐苑，匯東街", dest: "何文田（愛民邨）" },
   { company: "KMB", route: "E32A", stop: "92E674C6961B07CA", serviceType: 1, stopName: "匯東街", dest: "葵芳（南）" },
   { company: "NLB", route: "37A", routeId: 116, stop: 342, stopName: "匯東街", dest: "東涌站" },
   { company: "NLB", route: "37M", routeId: 82,  stop: 297, stopName: "迎東邨", dest: "東涌站" },
-  // 回程方向（返東涌嗰邊，喺屋企附近個站）
-  { company: "CTB", route: "E11A", stop: "003945", stopName: "裕豐苑，匯東街", dest: "航天城（經東涌北）" },
-  { company: "CTB", route: "E11B", stop: "003945", stopName: "裕豐苑，匯東街", dest: "東涌（滿東邨）" },
-  { company: "KMB", route: "E32A", stop: "DBC287AE0C58AEC0", serviceType: 1, stopName: "匯東街", dest: "東涌碼頭" },
+  { company: "CTB", route: "E22", stop: "001857", stopName: "裕東苑，順東路", dest: "藍田（平田街）" },
+  { company: "CTB", route: "E22A", stop: "001857", stopName: "裕東苑，順東路", dest: "將軍澳（康盛花園）" },
 ];
 const REFRESH_MS = 30000;
 /* ================================================== */
