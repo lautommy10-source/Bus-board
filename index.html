@@ -51,7 +51,7 @@
   .eta .none { font-size: 2.8vh; color:#b07d3c; font-weight: 700; white-space: nowrap; }
   footer { margin-top: 1vh; font-size: 1.9vh; color:#b07d3c; display: flex; justify-content: space-between; }
 @media (orientation:portrait){#board{grid-template-columns:1fr}body{overflow:auto}.route{min-width:18vw}}
-body::before{content:"🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾";position:fixed;top:5.4vh;left:0;right:0;text-align:center;font-size:2.2vh;letter-spacing:2vw;opacity:.55;pointer-events:none;z-index:0}header,#board,footer{position:relative;z-index:1}
+body::before{content:"🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾";position:fixed;top:auto;bottom:.2vh;left:0;right:0;text-align:center;font-size:2.2vh;letter-spacing:2vw;opacity:.55;pointer-events:none;z-index:0}header,#board,footer{position:relative;z-index:1}
 
   #honey { position:fixed; top:0; left:0; right:0; height:5vh; background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27160%27%20height%3D%2746%27%20viewBox%3D%270%200%20160%2046%27%3E%3Cpath%20d%3D%27M0%200%20H160%20V10%20C150%2010%20148%2026%20140%2026%20C132%2026%20132%2012%20124%2012%20C116%2012%20116%2038%20106%2038%20C96%2038%2098%2014%2088%2014%20C78%2014%2080%2030%2070%2030%20C60%2030%2062%2010%2052%2010%20C44%2010%2044%2022%2036%2022%20C28%2022%2028%2012%2020%2012%20C12%2012%2012%2034%204%2034%20C1%2034%200%2030%200%2026%20Z%27%20fill%3D%27%23f6b81e%27/%3E%3Cpath%20d%3D%27M0%200%20H160%20V6%20H0%20Z%27%20fill%3D%27%23e89b0c%27/%3E%3C/svg%3E") repeat-x top left / auto 100%; pointer-events:none; z-index:2; opacity:.95; }
   body { padding-top:5.5vh; }
@@ -68,6 +68,16 @@ body::before{content:"🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾 🍯 🐾 🍯 �
   .eta .next{font-size:3.8vw} .eta .none{font-size:5vw}
   header{flex-wrap:wrap;gap:1vh}
   body::before{font-size:4vw}
+}
+
+  footer{margin-bottom:3vh}
+@media (orientation:portrait){
+  .card{gap:2vw;padding:1vh 2vw}
+  .route{min-width:17vw;font-size:5vw}
+  .meta{min-width:34%}
+  .dest{font-size:4.6vw}
+  .eta .next{font-size:3.1vw}
+  .eta .mins{font-size:8vw}
 }
 </style>
 </head>
@@ -178,7 +188,7 @@ function render() {
       .map(r => ({ eta: new Date(r.eta) }))
       .filter(r => r.eta - now > -60000)
       .sort((a, b) => a.eta - b.eta)
-      .filter(r => { const k = r.eta.getTime(); if (seen.has(k)) return false; seen.add(k); return true; })
+      .filter(r => { const k = r.eta.getTime(); for (const t of seen) if (Math.abs(k-t) < 120000) return false; seen.add(k); return true; })
       .slice(0, 3);
     let etaHtml;
     if (!rows.length) {
